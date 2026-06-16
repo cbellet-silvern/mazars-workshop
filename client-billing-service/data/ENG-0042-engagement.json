@@ -1,0 +1,21 @@
+{
+  "engagementId": "ENG-0042",
+  "client": "Halloran Logistics Group",
+  "type": "audit",
+  "currency": "GBP",
+  "partnerInCharge": "S. Whitfield",
+  "engagementManager": "R. Okafor",
+  "period": "2026-05",
+  "recordedWipValue": 48650,
+  "recordedWipHours": 212.5,
+  "invoicedAmount": 47200,
+  "lastReconciledAt": "2026-04-30T17:00:00Z",
+  "timesheets": [
+    { "engagementId": "ENG-0042", "date": "2026-06-08", "loggedAt": "2026-06-08T18:05:00Z", "staffGrade": "manager", "hours": 7.5 },
+    { "engagementId": "ENG-0042", "date": "2026-06-09", "loggedAt": "2026-06-09T17:40:00Z", "staffGrade": "senior", "hours": 8.0 },
+    { "engagementId": "ENG-0042", "date": "2026-06-10", "loggedAt": "2026-06-10T19:10:00Z", "staffGrade": "senior", "hours": 7.0 },
+    { "engagementId": "ENG-0042", "date": "2026-06-10", "loggedAt": "2026-06-10T18:20:00Z", "staffGrade": "associate", "hours": 8.0 },
+    { "engagementId": "ENG-0042", "date": "2026-06-11", "loggedAt": "2026-06-11T17:55:00Z", "staffGrade": "associate", "hours": 6.5 },
+    { "engagementId": "ENG-0042", "date": "2026-06-12", "loggedAt": "2026-06-12T16:30:00Z", "staffGrade": "partner", "hours": 2.0 }
+  ]
+}

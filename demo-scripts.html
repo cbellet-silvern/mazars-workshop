@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo Scripts — Mazars Claude Code Workshop</title>
+  <style>
+    @font-face {
+      font-family: 'Anthropic Sans';
+      src: url('../_shared/assets/fonts/AnthropicSans-Roman-Web.woff2') format('woff2');
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('../_shared/assets/fonts/JetBrainsMono-Regular.woff2') format('woff2');
+      font-weight: 400;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Anthropic Sans', -apple-system, sans-serif;
+      background: #FAF9F5;
+      color: #141413;
+      line-height: 1.6;
+      padding: 48px;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .header img { width: 28px; height: 28px; }
+    .header h1 { font-size: 28px; font-weight: 500; }
+    .header-sub { font-size: 14px; color: #73726C; margin-bottom: 36px; }
+
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; color: #D97757; text-decoration: none;
+      margin-bottom: 24px; font-weight: 500;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    .toc {
+      position: sticky; top: 0; z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+      margin-bottom: 48px;
+      padding: 18px 20px;
+      background: #fff;
+      border: 1px solid rgba(31,30,29,0.08);
+      border-radius: 10px;
+      font-size: 13px;
+      box-shadow: 0 1px 3px rgba(31,30,29,0.04);
+    }
+    .toc a { color: #3D3D3A; text-decoration: none; }
+    .toc a:hover { color: #D97757; }
+    .toc-num { color: #D97757; font-weight: 600; margin-right: 6px; }
+
+    /* Preflight-for-all + platform sections use a grey left border to distinguish from demos */
+    .setup-section {
+      margin-bottom: 48px;
+      border-left: 3px solid #73726C;
+      padding-left: 28px;
+    }
+    .setup-label {
+      font-size: 11px; font-weight: 600; color: #73726C;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+    .setup-title {
+      font-size: 22px; font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .platform-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: #fff;
+      border: 1px solid rgba(31,30,29,0.08);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .platform-table th, .platform-table td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(31,30,29,0.06);
+    }
+    .platform-table th {
+      font-size: 12px; font-weight: 600; color: #73726C;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      background: #faf9f5;
+    }
+    .platform-table tr:last-child td { border-bottom: none; }
+    .platform-table td:first-child { font-weight: 600; width: 110px; }
+
+    .demo-section {
+      margin-bottom: 56px;
+      border-left: 3px solid #D97757;
+      padding-left: 28px;
+    }
+
+    .demo-label {
+      font-size: 11px; font-weight: 600; color: #D97757;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+    .demo-title {
+      font-size: 24px; font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .demo-meta {
+      font-size: 13px; color: #73726C;
+      margin-bottom: 20px;
+    }
+
+    .demo-goal {
+      background: #fff;
+      border: 1px solid rgba(31,30,29,0.08);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+    .demo-goal strong { font-weight: 600; }
+    .demo-goal p { font-size: 14px; color: #3D3D3A; margin-top: 4px; }
+
+    h3.block-label {
+      font-size: 13px; font-weight: 600; color: #73726C;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .checklist {
+      list-style: none; padding: 0;
+      margin-bottom: 20px;
+    }
+    .checklist li {
+      padding: 5px 0;
+      font-size: 13.5px;
+      display: flex; gap: 8px; align-items: flex-start;
+    }
+    .checklist li::before {
+      content: '☐';
+      color: #D97757;
+      flex-shrink: 0;
+    }
+
+    .prompt-box {
+      position: relative;
+      margin-bottom: 16px;
+    }
+    .prompt-label {
+      font-size: 11px; font-weight: 600; color: #73726C;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .prompt-cmd {
+      padding: 14px 16px;
+      background: #0e0e0d;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #d1cfc5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      user-select: all;
+      cursor: text;
+    }
+    .prompt-cmd .sh-prompt { color: #888; }
+    .prompt-cmd.shell { color: #a8d4a8; }
+
+    .say {
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid rgba(31,30,29,0.06);
+      font-size: 13.5px;
+      color: #3D3D3A;
+      font-style: italic;
+    }
+    .say::before { content: '💬 '; font-style: normal; }
+
+    .sees {
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: #3D3D3A;
+    }
+    .sees strong { font-weight: 600; color: #141413; }
+
+    .tip-box {
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: #D9775708;
+      border-radius: 8px;
+      border-left: 3px solid #D97757;
+      font-size: 13px;
+      color: #3D3D3A;
+    }
+    .tip-box strong { font-weight: 600; color: #D97757; }
+
+    .reset-box {
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: rgba(115,114,108,0.06);
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: #73726C;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .reset-box::before {
+      content: 'RESET AFTER: ';
+      font-family: 'Anthropic Sans', sans-serif;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: #73726C;
+    }
+
+    code.inline {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: #f0efe8;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    kbd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      background: #fff;
+      border: 1px solid rgba(31,30,29,0.15);
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      padding: 1px 6px;
+    }
+
+    .divider { height: 1px; background: rgba(31,30,29,0.08); margin: 16px 0 20px; }
+  </style>
+</head>
+<body>
+
+<a href="index.html" class="back-link">← Back to workshop</a>
+
+<div class="header">
+  <img src="../_shared/assets/clay-spark.svg" alt="">
+  <h1>Demo scripts — Mazars Claude Code Workshop</h1>
+</div>
+<p class="header-sub">Three live demos. All run from <code class="inline">client-billing-service/</code>. Copy prompts directly from the dark boxes — click once to select-all.</p>
+
+<nav class="toc">
+  <a href="#preflight"><span class="toc-num">⚑</span>Preflight &amp; platform setup</a>
+  <a href="#demo1"><span class="toc-num">1</span>Inherit the billing service</a>
+  <a href="#demo2"><span class="toc-num">2</span>Plan mode — multi-currency</a>
+  <a href="#demo3"><span class="toc-num">3</span>/reconcile skill</a>
+</nav>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PREFLIGHT FOR ALL DEMOS -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="setup-section" id="preflight">
+  <div class="setup-label">Before the session</div>
+  <div class="setup-title">Preflight for ALL demos</div>
+  <ul class="checklist">
+    <li><code class="inline">cd ~/path/to/client-billing-service &amp;&amp; ./reset-demo.sh</code> — restores lib/invoice.js, lib/ledger.js, the sparse CLAUDE.md, and clears .reconcile-history/</li>
+    <li><code class="inline">npm test</code> → confirm <strong>all green</strong> (10 passing, no planted failure)</li>
+    <li>Terminal font size ≥ 18pt, light theme if possible</li>
+    <li>Close Slack, silence notifications, Do Not Disturb on</li>
+    <li>Second tab: <code class="inline">claude</code> already running and warmed up (one throwaway prompt sent)</li>
+    <li>The <code class="inline">/reconcile</code> skill ships with the repo — confirm <code class="inline">.claude/skills/reconcile/SKILL.md</code> exists before Demo 3</li>
+  </ul>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PLATFORM SETUP -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="setup-section">
+  <div class="setup-label">Pick one</div>
+  <div class="setup-title">Platform setup — pre-launch env vars</div>
+  <p style="font-size:13px; color:#73726C; margin-bottom:14px;">Set these before launching <code class="inline">claude</code>. Only the row matching your customer's deployment matters.</p>
+  <table class="platform-table">
+    <thead>
+      <tr><th>Platform</th><th>Pre-launch env vars</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>C4E</td>
+        <td><code class="inline">claude auth login</code> &nbsp;<span style="color:#73726C;">(already done, no env vars)</span></td>
+      </tr>
+      <tr>
+        <td>1P API</td>
+        <td><code class="inline">export ANTHROPIC_API_KEY=sk-ant-...</code></td>
+      </tr>
+      <tr>
+        <td>Bedrock</td>
+        <td><code class="inline">export CLAUDE_CODE_USE_BEDROCK=1 &amp;&amp; export AWS_REGION=us-east-1</code></td>
+      </tr>
+      <tr>
+        <td>Vertex</td>
+        <td><code class="inline">export CLAUDE_CODE_USE_VERTEX=1 &amp;&amp; gcloud auth application-default login</code></td>
+      </tr>
+      <tr>
+        <td>Azure</td>
+        <td><code class="inline">export ANTHROPIC_AZURE_ENDPOINT=https://...</code></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- DEMO 1: Inherit the billing service -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="demo-section" id="demo1">
+  <div class="demo-label">Demo 1</div>
+  <div class="demo-title">Inherit the billing service</div>
+  <div class="demo-meta">~3min · client-billing-service · explore-codebase</div>
+
+  <div class="demo-goal">
+    <strong>Goal:</strong>
+    <p>Cold open against the demo repo. client-billing-service is the engagement billing codebase nobody at the firm fully remembers — rate cards, WIP accumulation, invoice generation. Claude has never seen it, and neither (we pretend) have you. The point is orientation speed: read, grep, answer with citations, no setup.</p>
+  </div>
+
+  <h3 class="block-label">Pre-flight</h3>
+  <ul class="checklist">
+    <li><code class="inline">./reset-demo.sh</code> has run</li>
+    <li><code class="inline">npm test</code> → all green (confirm off-screen)</li>
+    <li>Fresh <code class="inline">claude</code> session, cwd = client-billing-service/</li>
+  </ul>
+
+  <div class="prompt-box">
+    <div class="prompt-label">Paste this</div>
+    <div class="prompt-cmd">I just inherited client-billing-service. What does it do, where would I add a new engagement type, and what's the riskiest file to touch?</div>
+  </div>
+
+  <h3 class="block-label">Beats</h3>
+  <ul class="checklist">
+    <li>Paste the prompt — three questions, zero hand-holding</li>
+    <li>Watch the tool calls: Read README.md → Grep across lib/ → opens the 2-3 files that matter (rate cards, WIP ledger, invoice generation)</li>
+    <li>Answer cites file:line for each question — what it does, where engagement types live, which file is the riskiest to touch</li>
+    <li>Follow-up: <code class="inline">now show me the call path for ENG-0042</code> — it traces the engagement from timesheet ingest through WIP to invoice</li>
+  </ul>
+
+  <div class="sees"><strong>Audience sees:</strong> Claude reads README.md, greps lib/ for engagement and rate-card logic, opens two or three files, and answers all three questions with file:line references — then traces the full call path for ENG-0042 from timesheet data to invoice line items.</div>
+
+  <div class="say">Nobody told it where to look. It read the repo the way you would — README first, then grep, then the hot path. That's day one on an unfamiliar engagement codebase, compressed to a minute.</div>
+
+  <div class="tip-box"><strong>Recovery:</strong> If it summarizes without reading: "Read the actual files in lib/ before answering — cite file:line for each question."</div>
+
+  <div class="reset-box">none — read-only demo, no files changed</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- DEMO 2: Plan mode — multi-currency invoicing -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="demo-section" id="demo2">
+  <div class="demo-label">Demo 2</div>
+  <div class="demo-title">Plan mode — multi-currency invoicing</div>
+  <div class="demo-meta">~3min · client-billing-service · plan-mode</div>
+
+  <div class="demo-goal">
+    <strong>Goal:</strong>
+    <p>The change every billing team is afraid of: invoices today assume a single currency, and cross-border engagements need EUR and GBP alongside the base currency. The coupling between rate cards and invoice totals is exactly the kind of thing you want to see mapped before any file moves. Plan mode is the review-the-intent gate.</p>
+  </div>
+
+  <h3 class="block-label">Pre-flight</h3>
+  <ul class="checklist">
+    <li><code class="inline">./reset-demo.sh</code> has run</li>
+    <li><code class="inline">npm test</code> → all green (confirm off-screen)</li>
+    <li>Fresh <code class="inline">claude</code> session, cwd = client-billing-service/</li>
+  </ul>
+
+  <div class="prompt-box">
+    <div class="prompt-label">Paste this</div>
+    <div class="prompt-cmd">refactor invoicing to support multi-currency</div>
+  </div>
+
+  <h3 class="block-label">Beats</h3>
+  <ul class="checklist">
+    <li><kbd>Shift+Tab</kbd> (twice) — toggle plan mode ON, read-only indicator appears</li>
+    <li>Paste the refactor prompt</li>
+    <li>Plan appears: 4-6 numbered steps naming real files — lib/invoice.js, lib/rates.js, the test fixtures</li>
+    <li>Point at step 3: "this is where I'd push back — the rounding rule changes for EUR engagements"</li>
+    <li>Do NOT approve — back to slides with zero edits made</li>
+  </ul>
+
+  <div class="sees"><strong>Audience sees:</strong> The PLAN indicator in the prompt bar, then Claude reading lib/ and producing a numbered multi-step plan that names real files and functions — and zero diffs. The presenter critiques a step out loud, demonstrating that you can push back and replan with no edits made.</div>
+
+  <div class="say">You saw the plan before any file changed. That's the whole point — review the intent, not the diff. On billing logic, that's the difference between a refactor and an incident.</div>
+
+  <div class="tip-box"><strong>Recovery:</strong> If the plan is vague: "Be specific — name the files and functions each step touches."</div>
+
+  <div class="reset-box">cp .reset-snapshots/lib/invoice.js lib/invoice.js   # only needed if you accidentally approved the plan</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- DEMO 3: /reconcile skill -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="demo-section" id="demo3">
+  <div class="demo-label">Demo 3</div>
+  <div class="demo-title">/reconcile — codified billing procedure</div>
+  <div class="demo-meta">~4min · client-billing-service · skill</div>
+
+  <div class="demo-goal">
+    <strong>Goal:</strong>
+    <p>Month-end WIP reconciliation is the procedure every engagement manager runs and every new joiner gets wrong once. It was pre-staged as a skill: preconditions, numbered steps against real files, and a hard guardrail on the size of the correction. The audience watches the runbook execute, then sees that the whole thing is twenty lines of markdown.</p>
+  </div>
+
+  <h3 class="block-label">Pre-flight</h3>
+  <ul class="checklist">
+    <li><code class="inline">./reset-demo.sh</code> has run</li>
+    <li><code class="inline">npm test</code> → all green (confirm off-screen)</li>
+    <li>Fresh <code class="inline">claude</code> session, cwd = client-billing-service/</li>
+  </ul>
+
+  <div class="prompt-box">
+    <div class="prompt-label">Paste this</div>
+    <div class="prompt-cmd">/reconcile ENG-0042</div>
+  </div>
+
+  <h3 class="block-label">Beats</h3>
+  <ul class="checklist">
+    <li><code class="inline">/reconcile ENG-0042</code> — invoke the skill</li>
+    <li>Preconditions: reads data/ENG-0042-engagement.json, confirms ≥24h of timesheet data before touching anything</li>
+    <li>Step-by-step: Read the engagement record → compute WIP-vs-invoiced drift → Edit lib/ledger.js to post the correction → snapshot the before/after</li>
+    <li>Guardrail surfaces: max 5% drift correction — anything larger needs partner sign-off</li>
+    <li><code class="inline">npm test</code> — green, the correction landed without breaking the suite</li>
+    <li><code class="inline">cat .claude/skills/reconcile/SKILL.md</code> — reveal: ~20 lines of markdown — preconditions, steps, constraints, references</li>
+  </ul>
+
+  <div class="sees"><strong>Audience sees:</strong> The skill checks its preconditions against data/ENG-0042-engagement.json, computes the drift between recorded WIP hours and the invoiced amount, edits lib/ledger.js to post a correction inside the 5% cap, re-runs the tests green, and then the SKILL.md is shown — domain expertise written down once, runnable by anyone.</div>
+
+  <div class="say">That's a runbook your senior engagement manager would write — preconditions, steps, guards. Now anyone on the team can run it, and the guardrail travels with the procedure, not with the person.</div>
+
+  <div class="tip-box"><strong>Recovery:</strong> If the precondition fails: check that the timestamps in data/ENG-0042-engagement.json span at least 24 hours; the demo data ships backdated, so a fresh unzip should always pass.</div>
+
+  <div class="reset-box">cp .reset-snapshots/lib/ledger.js lib/ledger.js &amp;&amp; rm -rf .reconcile-history/</div>
+</div>
+
+</body>
+</html>

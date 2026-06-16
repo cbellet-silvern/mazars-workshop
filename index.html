@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mazars Claude Code Workshop — Customer Presentations</title>
+  <style>
+    @font-face {
+      font-family: 'Anthropic Sans';
+      src: url('../_shared/assets/fonts/AnthropicSans-Roman-Web.woff2') format('woff2');
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('../_shared/assets/fonts/JetBrainsMono-Regular.woff2') format('woff2');
+      font-weight: 400;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Anthropic Sans', -apple-system, sans-serif;
+      background: #FAF9F5;
+      color: #141413;
+      line-height: 1.6;
+      padding: 64px 48px;
+      max-width: 760px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; color: #D97757; text-decoration: none;
+      margin-bottom: 32px; font-weight: 500;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+    .header img { width: 32px; height: 32px; }
+    .header h1 { font-size: 30px; font-weight: 500; letter-spacing: -0.01em; }
+    .header-sub { font-size: 14px; color: #73726C; margin-bottom: 28px; }
+
+    .config-hint {
+      background: #D9775708;
+      border: 1px solid #D9775730;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 40px;
+      font-size: 13px;
+    }
+    .config-hint strong { color: #D97757; }
+    .config-hint code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: #fff;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .resource-list { list-style: none; }
+
+    .resource {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px 24px;
+      background: #fff;
+      border: 1px solid rgba(31,30,29,0.08);
+      border-radius: 12px;
+      text-decoration: none;
+      color: inherit;
+      margin-bottom: 14px;
+      transition: border-color 0.15s;
+    }
+    .resource:hover { border-color: #D97757; }
+
+    .resource-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: #D9775712;
+      color: #D97757;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .resource-body { flex: 1; min-width: 0; }
+    .resource-title { font-size: 16px; font-weight: 600; margin-bottom: 2px; }
+    .resource-desc { font-size: 13px; color: #73726C; }
+
+    .resource-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #A6A49D;
+      flex-shrink: 0;
+      align-self: center;
+    }
+
+    .quick-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .quick-links a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #D97757;
+      text-decoration: none;
+      background: #fff;
+      border: 1px solid #D9775740;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .quick-links a:hover { background: #D9775710; }
+  </style>
+</head>
+<body>
+
+<a href="/" class="back-link">← All presentations</a>
+
+<div class="header">
+  <img src="../_shared/assets/clay-spark.svg" alt="">
+  <h1>Mazars Claude Code Workshop</h1>
+</div>
+<p class="header-sub">90-minute foundations deck for Mazars — client-billing-service demo vehicle (engagement billing: rate cards, WIP, invoice generation). Three live demos: orient cold on the inherited service, plan-mode review of the multi-currency refactor, /reconcile skill on ENG-0042.</p>
+
+<div class="config-hint">
+  <strong>Pre-configure via URL:</strong> append <code>?duration=1.5&amp;platform=c4e</code> to the deck link, or press <code>C</code> on slide 1 to open the config panel.
+  <div class="quick-links">
+    <a href="deck.html?duration=1.5&platform=c4e">90 min · C4E</a>
+    <a href="deck.html?duration=1.5&platform=c4e&level=0">All slides</a>
+    <a href="deck.html?print-pdf">Print PDF</a>
+  </div>
+</div>
+
+<ul class="resource-list">
+  <li>
+    <a href="deck.html" class="resource">
+      <div class="resource-icon">▸</div>
+      <div class="resource-body">
+        <div class="resource-title">Presentation deck</div>
+        <div class="resource-desc">Foundations deck — press C to configure duration + platform. Arrow keys to navigate, S for speaker notes.</div>
+      </div>
+      <div class="resource-meta">deck.html</div>
+    </a>
+  </li>
+  <li>
+    <a href="demo-scripts.html" class="resource">
+      <div class="resource-icon">☰</div>
+      <div class="resource-body">
+        <div class="resource-title">Demo scripts</div>
+        <div class="resource-desc">3 runbooks for client-billing-service demos. Goal / preflight / exact prompt / recovery for each. Keep on a second screen.</div>
+      </div>
+      <div class="resource-meta">demo-scripts.html</div>
+    </a>
+  </li>
+</ul>
+
+</body>
+</html>
